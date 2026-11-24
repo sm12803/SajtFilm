@@ -65,11 +65,14 @@
 @keyframes portal-arrow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px); } }
 
 /* A full-viewport version of the same photograph opens from the slit. */
+html { scrollbar-gutter: stable; }
 .portal-transition { position: fixed; inset: 0; z-index: 160; background: #0b0c0c; opacity: 0; visibility: hidden; pointer-events: none; overflow: hidden; will-change: clip-path, opacity; }
 .portal-transition > .cinematic-image { position: absolute; inset: 0; }
 .portal-transition img { filter: saturate(.2) brightness(.35); }
 .portal-transition-light { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, #c940382b, transparent 55%), linear-gradient(90deg, #c9403866, transparent 3%, transparent 97%, #c9403866); box-shadow: inset 1px 0 30px #c9403877, inset -1px 0 30px #c9403877; }
 .portal-transition > span { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 8px; letter-spacing: .22em; }
+.portal-transition[data-transition="partners"] { background: #0c0d0d; will-change: transform; }
+.portal-transition[data-transition="partners"] > * { display: none; }
 .lost-frame { display: flex; min-height: 100svh; flex-direction: column; justify-content: center; align-items: center; gap: 40px; text-align: center; padding: 80px var(--gutter); }
 
 /* The donors follow the original gallery's panoramic editorial rhythm. */

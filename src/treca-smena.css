@@ -1,0 +1,56 @@
+/* The supplied film stills keep their original blue and amber grading. */
+.treca-smena-home .intro-title { font-size: clamp(36px, 12.5vw, 230px); padding-top: .2em; }
+.treca-smena-home .hero-title { font-size: 16.5vw; letter-spacing: normal; }
+.treca-smena-home .hero-title .title-period { margin-right: 0; }
+.treca-smena-home .hero-title > span:not(.title-gap):not(.title-period) { padding-top: .24em; margin-top: -.24em; }
+.treca-smena-home .hero-kicker { justify-content: flex-end; }
+.treca-smena-home .hero-background img { filter: brightness(.88); object-position: 50% 50%; }
+.treca-smena-home .hero-under-title p { font-size: clamp(26px, 2.8vw, 42px); }
+
+.treca-smena-home .story-heading .section-title { font-size: clamp(40px, 6.1vw, 104px); line-height: 1.05; }
+.treca-smena-home .story-layout { grid-template-columns: 47% 47%; gap: 6%; }
+.treca-smena-home .story-visual { height: auto; aspect-ratio: 16 / 10; position: sticky; top: 110px; }
+.treca-smena-home .story-image img { filter: brightness(.92); }
+.treca-smena-home .story-visual .image-caption { justify-content: flex-end; }
+.treca-smena-home .story-copy { padding-top: 0; }
+.treca-smena-home .film-synopsis .story-lead { font-size: clamp(18px, 1.55vw, 24px); line-height: 1.65; letter-spacing: -.02em; }
+.treca-smena-home .film-synopsis .body-copy { max-width: none; font-size: clamp(13px, 1.05vw, 16px); }
+
+.treca-smena-home .character-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+.treca-smena-home .character-card,
+.treca-smena-home .character-card.is-active { height: auto; min-height: 0; aspect-ratio: 16 / 10; transition: border-color .35s; }
+.treca-smena-home .character-portrait img { filter: brightness(.88); object-position: 50% 50%; }
+.treca-smena-home .character-card.is-active img { filter: brightness(1); transform: scale(1.025); }
+.treca-smena-home .character-role { font-size: clamp(9px, .75vw, 12px); text-transform: uppercase; color: #e1ddd4; }
+.treca-smena-home .character-description { max-width: 760px; }
+.treca-smena-home .release-content .section-title { font-size: clamp(48px, 7.8vw, 135px); line-height: 1.02; }
+.treca-smena-home .release-date { font-size: clamp(44px, 5vw, 80px); }
+
+.treca-smena-home .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.treca-smena-home .footer-title { justify-self: start; }
+.treca-smena-home .footer-socials { margin: 0; justify-self: center; justify-content: center; align-items: center; }
+.treca-smena-home .footer-top > .back-top { justify-self: end; }
+
+@media (max-width: 760px) {
+  .treca-smena-home .hero-title { font-size: 16vw; }
+  .treca-smena-home .hero-kicker { min-height: 35px; }
+  .treca-smena-home .story-heading .section-title { font-size: 7.8vw; line-height: 1.12; }
+  .treca-smena-home .story-layout { grid-template-columns: 1fr; gap: 0; }
+  .treca-smena-home .story-visual { position: relative; top: auto; width: 100%; }
+  .treca-smena-home .story-vertical { display: none; }
+  .treca-smena-home .story-copy { padding-top: 32px; }
+  .treca-smena-home .film-synopsis .story-lead { font-size: 20px; }
+  .treca-smena-home .film-synopsis .body-copy { font-size: 14px; }
+  .treca-smena-home .character-cards { grid-template-columns: 1fr; }
+  .treca-smena-home .character-name { font-size: clamp(28px, 8vw, 52px); }
+  .treca-smena-home .character-card-bottom { bottom: 18px; }
+  .treca-smena-home .character-description { min-height: 220px; }
+  .treca-smena-home .release-content .section-title { font-size: 12vw; }
+  .treca-smena-home .footer-top { grid-template-columns: 1fr; }
+  .treca-smena-home .footer-title { justify-self: center; text-align: center; }
+  .treca-smena-home .footer-top > .back-top { justify-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treca-smena-home .character-card.is-active img { transform: none; }
+}

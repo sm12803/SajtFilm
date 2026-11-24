@@ -1,4 +1,14 @@
-# AFTER DARK
+# TREĆA SMENA — supplied-material adaptation
+
+The homepage now uses the supplied Treća smena title, tagline, synopsis, film stills, and the two characters Sava (Sara Ljubić) and Majkl Džekson (Svetomir Simić). The final announcement reads “MAJKL DŽEKSON JE ŽIV” with the year 2027. The existing font is retained until the final film logotype is supplied.
+
+Only supplied material has been adapted. The partners, production journal, crew information, demo trailer, remaining copy, and their interactions retain the existing content for now. The previous partner dragging and route-transition improvements are preserved. The calendar reminder button, status message, and download have been removed.
+
+Film content lives in `src/lib/trecaSmena.js`; styles are scoped to `.treca-smena-home`. Responsive WebP stills are in `public/images/treca-smena/`. The four source PNGs were cropped by 180px at the top and bottom to remove their embedded black bars, then exported at 640, 1280, and 1920px wide, plus 2560px for the hero. Originals in `dodatak/` are preserved and ignored by Git. Existing `src/lib/content.js` assets remain unchanged so the production journal keeps its original imagery.
+
+The original experience documentation below describes the retained sections and features.
+
+## Original AFTER DARK experience
 
 A complete cinematic website for a fictional psychological thriller, built with React and Vite. Black and olive charcoal, warm ivory, restrained red, oversized variable typography, and nocturnal photography establish the visual language.
 
@@ -28,9 +38,9 @@ The production output is `dist/`. Deploy it to any static host at its root path.
 - `/partners`: a fullscreen animated title sequence, main sponsors, supporting partners, individual cards with complete descriptions, a thank-you message, fictional-brand disclosure, and return links.
 - A photographic portal positioned from the existing gap between AFTER and DARK. Hover or keyboard focus reveals the moving photographic slit; activation expands it across the viewport before opening `/behind-the-scenes`. Touch screens have a visible entry below the title. The original title font, sizing, spacing, and background are preserved.
 - “Behind the Dark”: a cinematic intro, alternating production stories, an on-set contact sheet, director’s notes, five expandable secrets, and a full-screen return to the film. Original gallery assets and captions remain in `src/lib/content.js`; all four photographs are reused as concept/location studies with a keyboard-accessible lightbox.
-- React Router navigation with animated reveals, Back/Forward support, destination focus, top-of-page scroll reset, and no repeated home loading intro. Shared scroll locks prevent dialogs and page transitions from leaving the document unscrollable.
+- React Router navigation with animated reveals, Back/Forward support, destination focus, and no repeated home loading intro. Returning to the film restores the previous homepage position and entry link, including after refreshing the partners page; direct entry without a saved position returns to the top. Shared scroll locks prevent dialogs and page transitions from leaving the document unscrollable.
 - Responsive trailer dialog with video controls, Escape, focus trapping, restored focus, and an explicit network-error/retry state.
-- Release chapter with a downloadable `.ics` calendar reminder. October 2027 is a release **month**, with no exact date implied.
+- Release chapter with the Treća smena announcement and year 2027.
 - Animated mobile navigation, sharing, production information, social controls, and back to top.
 - Reduced motion support, image failure fallbacks, lazy loading, and local typography.
 

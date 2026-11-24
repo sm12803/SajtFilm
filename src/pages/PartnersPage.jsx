@@ -21,9 +21,9 @@ function PartnerGroup({ title, id, number, label, intro, items, offset }) {
 export default function PartnersPage() {
   const root = useRef(null)
   const smooth = useRef(null)
-  const { transitioning } = useFilmNavigation()
+  const { transitioning, transitionPhase } = useFilmNavigation()
   const suspended = useRef(transitioning)
-  usePartnerReveals(root)
+  usePartnerReveals(root, transitionPhase !== 'covering')
   useEffect(() => {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {

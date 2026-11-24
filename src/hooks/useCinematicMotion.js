@@ -162,9 +162,10 @@ export default function useCinematicMotion(root, intro, suspended) {
           } else track?.scrollBy({ left: direction * track.clientWidth * 0.72, behavior: reduced.matches ? 'instant' : 'smooth' })
         },
       }
-      document.fonts.ready.then(() => { if (!disposed) scrollTrigger.refresh() })
+      document.fonts.ready.then(() => { if (!disposed) scrollTrigger.refresh(true) })
       node.querySelectorAll('img').forEach(image => {
-        const refresh = () => scrollTrigger.refresh()
+        // A synchronous refresh cancels native smooth scrolling when a lazy image loads.
+        const refresh = () => scrollTrigger.refresh(true)
         image.addEventListener('load', refresh, { once: true })
         cleanups.push(() => image.removeEventListener('load', refresh))
       })

@@ -13,6 +13,9 @@
 .partner-marquee { position: relative; z-index: 1; margin-top: clamp(115px, 11vw, 200px); }
 .partner-marquee-viewport { width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-block: 18px; }
 .partner-marquee-viewport::-webkit-scrollbar { display: none; }
+.partner-marquee-viewport, .partner-marquee-logo { cursor: grab; }
+.partner-marquee-viewport { user-select: none; }
+.partner-marquee-viewport[data-dragging], .partner-marquee-viewport[data-dragging] .partner-marquee-logo { cursor: grabbing; }
 .partner-marquee-track { display: flex; width: max-content; will-change: transform; }
 .partner-marquee-group { display: flex; align-items: center; justify-content: space-around; flex: 0 0 auto; min-width: 100vw; }
 .partner-marquee-logo { flex: 0 0 auto; width: clamp(220px, 20vw, 360px); padding-inline: 30px; min-height: 90px; display: flex; align-items: center; justify-content: center; gap: 13px; color: #171916; }

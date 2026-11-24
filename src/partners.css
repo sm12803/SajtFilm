@@ -41,6 +41,7 @@
 .partners-hero-content { width: 100%; }
 .partners-hero-kicker { display: block; font-size: 8px; color: #c5b7a8; margin-bottom: 30px; }
 .partners-page-title { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(75px, 10.1vw, 182px); line-height: .91; letter-spacing: -.06em; }
+.partners-page-title[tabindex="-1"]:focus { outline: none; }
 .partners-page-title .sponsor-mask { padding-bottom: .13em; margin-bottom: -.13em; }
 .partners-story-line { color: transparent; -webkit-text-stroke: 1px #b8ab9b; }
 .partners-story-line b { color: var(--red); -webkit-text-stroke: 0; }
