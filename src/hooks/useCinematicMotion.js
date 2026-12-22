@@ -133,7 +133,11 @@ export default function useCinematicMotion(root, intro, suspended) {
           if (node.querySelector('.intro-title')) {
             gsap.fromTo('.intro-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' })
           }
-          gsap.fromTo('.hero-background', { scale: 1.12, yPercent: 0 }, { scale: 1.03, yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
+          // Lenis already smooths the scroll. A second delay makes the photo drift after it stops.
+          gsap.fromTo('.hero-background', { scale: 1.12, yPercent: 0 }, {
+            scale: 1.03, yPercent: 16, ease: 'none',
+            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+          })
           // Set the starting styles before the first visible frame, even on a fast menu scroll.
           const reveal = (element, from, to) => {
             gsap.fromTo(element, from, {

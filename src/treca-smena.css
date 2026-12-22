@@ -60,7 +60,7 @@
 .story-heading { grid-template-columns: 26% 74%; }
 .story-heading .section-title { font-size: clamp(36px, 6vw, 136px); line-height: 1.07; }
 .story-layout { grid-template-columns: 47% 47%; gap: 6%; }
-.story-visual { height: auto; aspect-ratio: 16 / 10; position: sticky; top: 110px; }
+.story-visual { height: auto; aspect-ratio: 16 / 10; }
 .story-image img { filter: brightness(.95); }
 .story-visual .image-caption { justify-content: flex-end; }
 .story-copy { padding-top: 0; }
@@ -127,7 +127,7 @@
   .story-heading { grid-template-columns: 1fr; }
   .story-heading .section-title { font-size: 7.7vw; }
   .story-layout { grid-template-columns: 1fr; gap: 0; }
-  .story-visual { position: relative; top: auto; width: 100%; }
+  .story-visual { width: 100%; }
   .story-copy { padding-top: 32px; max-width: none; }
   .story-meta { gap: 20px; }
   .story-meta strong { font-size: 15px; }
