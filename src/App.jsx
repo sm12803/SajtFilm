@@ -202,7 +202,15 @@ export default function App() {
             </div>
             <div className="hero-title-wrap">
               <h1 id="hero-title" className="hero-title" tabIndex={-1}>
-                <img src={film.titleLogo} width="3002" height="453" alt="Treća smena" fetchPriority="high" />
+                <img
+                  className="title-first"
+                  src={film.titleLogo}
+                  width="3002"
+                  height="453"
+                  alt="Treća smena"
+                  fetchPriority="high"
+                />
+                <img className="title-second" src={film.titleLogo} width="3002" height="453" alt="" />
               </h1>
               <HeroPortal />
             </div>

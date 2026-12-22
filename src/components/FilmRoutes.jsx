@@ -86,7 +86,7 @@ export default function FilmRoutes() {
       const x = source ? Math.max(0, Math.min(width, source.left + source.width / 2)) : width / 2
       const y = source ? Math.max(0, source.top) : height * 0.25
       const bottom = source ? Math.max(0, height - source.bottom) : height * 0.25
-      const half = source ? Math.min(source.width / 2, 22) : 1
+      const half = source ? source.width / 2 : 1
       gsap.set(overlay.current, {
         opacity: 1,
         visibility: 'visible',

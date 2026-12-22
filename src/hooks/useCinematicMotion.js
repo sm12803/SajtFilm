@@ -125,7 +125,9 @@ export default function useCinematicMotion(root, intro, suspended) {
         media.add('(prefers-reduced-motion: no-preference)', () => {
           const heroTimeline = gsap.timeline({ paused: introRef.current })
           titleMotion.current = heroTimeline
-          heroTimeline.fromTo('.hero-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power4.out' })
+          heroTimeline.fromTo('.hero-title',
+            { yPercent: 100, clipPath: 'inset(0 0 100%)', opacity: 0 },
+            { yPercent: 0, clipPath: 'inset(0 0 0%)', opacity: 1, duration: 1, ease: 'power4.out' })
             .fromTo('.hero-kicker, .hero-under-title, .hero-bottom', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.7')
           if (node.querySelector('.intro-title')) {
             gsap.fromTo('.intro-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' })

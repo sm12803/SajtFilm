@@ -1,12 +1,33 @@
-/* The gap in the supplied horizontal mark is at 48% of its width. */
-.hero-title-wrap { position: relative; }
+/* Split the original artwork in its transparent gap. Both outer edges stay fixed. */
+.hero-title-wrap {
+  position: relative;
+  z-index: 1; /* Keep the link above the animated tagline below the logo. */
+  container-type: inline-size;
+  --title-split: 48.2cqw;
+  --portal-width: 12cqw;
+  --portal-motion: .5s cubic-bezier(.22, .8, .24, 1);
+}
+.hero-title img { transition: transform var(--portal-motion); }
+.title-first {
+  clip-path: inset(0 calc(100% - var(--title-split)) 0 0);
+  transform-origin: left center;
+}
+.title-second {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--title-split));
+  transform-origin: right center;
+}
+.hero-title-wrap:has(.portal-trigger:is(:hover, :focus-visible)) .hero-title img {
+  transform: scale(.86);
+}
 .hero-portal { position: absolute; inset: 0; pointer-events: none; }
 .portal-trigger {
   position: absolute;
   height: 100%;
-  left: 48%;
+  left: var(--title-split);
   transform: translateX(-50%);
-  width: clamp(96px, 12%, 200px);
+  width: max(96px, var(--portal-width));
   pointer-events: auto;
 }
 .portal-window {
@@ -15,13 +36,13 @@
   bottom: -6%;
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(8px, 1vw, 20px);
+  width: var(--portal-width);
   background: var(--night);
   border-inline: 1px solid var(--blue);
-  clip-path: inset(50% 0);
-  transition: clip-path .5s ease;
+  clip-path: inset(0 50%);
+  transition: clip-path var(--portal-motion);
 }
-.portal-trigger:is(:hover,:focus-visible) .portal-window { clip-path: inset(0); }
+.portal-trigger:is(:hover, :focus-visible) .portal-window { clip-path: inset(0 0%); }
 .portal-label {
   position: absolute;
   top: 100%;
@@ -39,15 +60,24 @@
 .portal-label > span { display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: uppercase; letter-spacing: .13em; }
 .portal-label small { display: block; color: #dfebf6; margin-top: 4px; font-size: 13px; font-weight: 400; }
 .portal-trigger:focus-visible { outline: none; }
-.portal-trigger:focus-visible .portal-label { outline: 2px solid white; }
+.portal-trigger:focus-visible .portal-label::after {
+  content: '';
+  position: absolute;
+  inset: 1.1cqw 0 0;
+  outline: 2px solid white;
+}
 .portal-label svg { transition: transform .3s; }
 .portal-trigger:hover svg { transform: translate(3px,-3px); }
 @media (max-width: 760px) {
-  .portal-label { top: calc(100% + var(--label-gap)); border-block: 1px solid #acbdcc80; padding-block: 14px; }
-  .portal-trigger { left: 50%; --label-gap: 82px; }
+  .portal-trigger { --label-gap: 82px; }
+  .portal-label {
+    top: calc(100% + var(--label-gap));
+    margin-left: calc(50cqw - var(--title-split));
+    border-block: 1px solid #acbdcc80;
+    padding-block: 14px;
+  }
   /* Connect the logo and the label without covering the tagline or coordinates. */
   .portal-trigger::before { content: ''; position: absolute; inset: 100% 15% auto; height: var(--label-gap); }
-  .portal-window { display: none; }
 }
 /* A full-viewport version of the same photograph opens from the slit. */
 html { scrollbar-gutter: stable; }
