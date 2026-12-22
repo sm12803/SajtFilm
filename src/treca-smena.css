@@ -1,4 +1,5 @@
 /* Film artwork and opening frame */
+.cinematic-image { background: var(--night); }
 .intro { pointer-events: auto; }
 .intro-title { width: min(60vw, 430px); }
 .intro-title img, .wordmark img, .footer-title img, .hero-title img { height: auto; object-fit: contain; }

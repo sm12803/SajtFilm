@@ -265,13 +265,13 @@ export default function App() {
             </h2>
           </div>
           <div className="story-layout">
-            <div className="story-visual" data-mask>
+            <div className="story-visual">
               <CinematicImage
                 {...film.story}
                 sizes="(max-width: 760px) 88vw, 44vw"
                 alt="Sava ispred izloga sa dvojicom muškaraca, kadar iz filma Treća smena"
                 className="story-image"
-                parallax
+                priority
               />
               <span className="image-cross top-left">+</span>
               <span className="image-cross bottom-right">+</span>

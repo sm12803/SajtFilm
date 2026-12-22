@@ -26,6 +26,10 @@ try {
   for (const section of ['story', 'characters', 'gallery', 'trailer', 'release']) {
     assert.ok(home.includes(`id="${section}"`))
   }
+  const storyVisual = home.match(/<div class="story-visual"[^>]*>[\s\S]*?<img\b[^>]*>/)?.[0]
+  assert.ok(storyVisual?.includes(film.story.src), 'Expected the film still in the story frame')
+  assert.match(storyVisual, /loading="eager"/)
+  assert.doesNotMatch(storyVisual, /data-(mask|parallax)\b/, 'Keep the photo fixed within the story frame')
   for (const copy of [
     film.authors,
     film.director,
