@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <filter id="folds" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="turbulence" baseFrequency=".012 .017" numOctaves="5" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/>
+    <feDiffuseLighting surfaceScale="8" lighting-color="#ffffff">
+      <feDistantLight azimuth="138" elevation="25"/>
+    </feDiffuseLighting>
+  </filter>
+  <path fill="white" d="M0 0H720V720H0Z" filter="url(#folds)"/>
+</svg>

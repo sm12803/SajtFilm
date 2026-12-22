@@ -2,10 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
 import App from '../App'
-import BehindTheScenes from '../pages/BehindTheScenes'
-import PartnersPage from '../pages/PartnersPage'
+import PosterPage from '../pages/PosterPage'
 import CinematicImage from './CinematicImage'
-import { images } from '../lib/content'
 import { film } from '../lib/trecaSmena'
 import { FilmNavigation } from '../lib/navigation'
 import { lockDocumentScroll } from '../lib/scrollLock'
@@ -14,20 +12,28 @@ import '../cinematic.css'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const captureHomePosition = trigger => {
+const captureHomePosition = (trigger) => {
   const section = trigger?.closest('section[id]')
   const href = trigger?.getAttribute('href')
-  const links = href ? [...document.querySelectorAll('.route-content a[href]')].filter(link => link.getAttribute('href') === href) : []
+  const links = href
+    ? [...document.querySelectorAll('.route-content a[href]')].filter((link) => link.getAttribute('href') === href)
+    : []
   return {
-    x: window.scrollX, y: window.scrollY, hash: window.location.hash,
-    sectionId: section?.id, sectionTop: section?.getBoundingClientRect().top,
-    href, linkIndex: links.indexOf(trigger),
+    x: window.scrollX,
+    y: window.scrollY,
+    hash: window.location.hash,
+    sectionId: section?.id,
+    sectionTop: section?.getBoundingClientRect().top,
+    href,
+    linkIndex: links.indexOf(trigger),
   }
 }
 
-const restorePosition = position => {
+const restorePosition = (position) => {
   const section = position?.sectionId ? document.getElementById(position.sectionId) : null
-  const top = section ? window.scrollY + section.getBoundingClientRect().top - position.sectionTop : position?.y || 0
+  const top = section
+    ? window.scrollY + section.getBoundingClientRect().top - position.sectionTop
+    : position?.y || 0
   window.scrollTo({ top, left: position?.x || 0, behavior: 'instant' })
 }
 
@@ -47,44 +53,71 @@ export default function FilmRoutes() {
   const busy = transitionPhase !== 'idle'
   const [announcement, setAnnouncement] = useState('')
 
-  const travel = useCallback((to, source, trigger) => {
-    if (locked.current || to === window.location.pathname) return
-    if (window.location.pathname === '/') homePosition.current = captureHomePosition(trigger)
-    const savedPosition = homePosition.current
-    const arrive = () => navigate(to === '/' && savedPosition ? `/${savedPosition.hash}` : to, {
-      state: savedPosition ? { returnToFilm: savedPosition } : null,
-    })
-    locked.current = true
-    setTransitionPhase('covering')
-    if (reducedMotion()) { arrive(); return }
-    animation.current?.kill()
-    if (to === '/partners' || window.location.pathname === '/partners') {
-      overlay.current.dataset.transition = 'partners'
-      gsap.set(overlay.current, { autoAlpha: 1, clipPath: 'inset(0)', yPercent: 100 })
-      animation.current = gsap.to(overlay.current, { yPercent: 0, duration: 0.42, ease: 'power3.inOut', onComplete: arrive })
-      return
-    }
-    delete overlay.current.dataset.transition
-    const width = window.innerWidth, height = window.innerHeight
-    const x = source ? Math.max(0, Math.min(width, source.left + source.width / 2)) : width / 2
-    const y = source ? Math.max(0, source.top) : height * 0.25
-    const bottom = source ? Math.max(0, height - source.bottom) : height * 0.25
-    const half = source ? Math.min(source.width / 2, 22) : 1
-    gsap.set(overlay.current, { opacity: 1, visibility: 'visible', yPercent: 0, clipPath: `inset(${y}px ${Math.max(0, width - x - half)}px ${bottom}px ${Math.max(0, x - half)}px)` })
-    animation.current = gsap.timeline({ onComplete: arrive })
-      .to(overlay.current, { clipPath: `inset(0px ${Math.max(0, width - x - half)}px 0px ${Math.max(0, x - half)}px)`, duration: 0.3, ease: 'power2.inOut' })
-      .to(overlay.current, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.85, ease: 'power4.inOut' })
-  }, [navigate])
+  const travel = useCallback(
+    (to, source, trigger) => {
+      if (locked.current || to === window.location.pathname) return
+      if (window.location.pathname === '/') homePosition.current = captureHomePosition(trigger)
+      const savedPosition = homePosition.current
+      const arrive = () =>
+        navigate(to === '/' && savedPosition ? `/${savedPosition.hash}` : to, {
+          state: savedPosition ? { returnToFilm: savedPosition } : null,
+        })
+      locked.current = true
+      setTransitionPhase('covering')
+      if (reducedMotion()) {
+        arrive()
+        return
+      }
+      animation.current?.kill()
+      if (to === '/partners' || window.location.pathname === '/partners') {
+        overlay.current.dataset.transition = 'partners'
+        gsap.set(overlay.current, { autoAlpha: 1, clipPath: 'inset(0)', yPercent: 100 })
+        animation.current = gsap.to(overlay.current, {
+          yPercent: 0,
+          duration: 0.42,
+          ease: 'power3.inOut',
+          onComplete: arrive,
+        })
+        return
+      }
+      delete overlay.current.dataset.transition
+      const width = window.innerWidth,
+        height = window.innerHeight
+      const x = source ? Math.max(0, Math.min(width, source.left + source.width / 2)) : width / 2
+      const y = source ? Math.max(0, source.top) : height * 0.25
+      const bottom = source ? Math.max(0, height - source.bottom) : height * 0.25
+      const half = source ? Math.min(source.width / 2, 22) : 1
+      gsap.set(overlay.current, {
+        opacity: 1,
+        visibility: 'visible',
+        yPercent: 0,
+        clipPath: `inset(${y}px ${Math.max(0, width - x - half)}px ${bottom}px ${Math.max(0, x - half)}px)`,
+      })
+      animation.current = gsap
+        .timeline({ onComplete: arrive })
+        .to(overlay.current, {
+          clipPath: `inset(0px ${Math.max(0, width - x - half)}px 0px ${Math.max(0, x - half)}px)`,
+          duration: 0.3,
+          ease: 'power2.inOut',
+        })
+        .to(overlay.current, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.85, ease: 'power4.inOut' })
+    },
+    [navigate],
+  )
 
   useLayoutEffect(() => {
     const originalRestoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
-    return () => { window.history.scrollRestoration = originalRestoration }
+    return () => {
+      window.history.scrollRestoration = originalRestoration
+    }
   }, [])
 
   useEffect(() => {
     if (location.pathname !== '/') return
-    const remember = () => { if (!locked.current) homePosition.current = captureHomePosition() }
+    const remember = () => {
+      if (!locked.current) homePosition.current = captureHomePosition()
+    }
     window.addEventListener('scroll', remember, { passive: true })
     return () => window.removeEventListener('scroll', remember)
   }, [location.pathname])
@@ -101,7 +134,14 @@ export default function FilmRoutes() {
     if (!home && location.state?.returnToFilm) homePosition.current = location.state.returnToFilm
     const savedPosition = home ? homePosition.current : null
     returnPosition.current = savedPosition
-    document.title = home ? `${film.title} — ${film.tagline} | ${film.year}` : partners ? 'THE PEOPLE BEHIND THE STORY — After Dark Partners' : 'BEHIND THE DARK — The Making of After Dark'
+    const label = home
+      ? 'Treća smena'
+      : partners
+        ? 'Ljudi iz senke'
+        : location.pathname === '/behind-the-scenes'
+          ? 'Radno vreme'
+          : 'Stranica nije pronađena'
+    document.title = home ? `${film.title} — ${film.tagline} | ${film.year}` : `${label} — Treća smena`
     restorePosition(savedPosition)
     const initial = previousRoute.current === null
     const partnersTransition = !initial && (partners || previousPath.current === '/partners')
@@ -116,10 +156,13 @@ export default function FilmRoutes() {
       setTransitionPhase('idle')
       if (!initial) {
         pendingFocus.current = true
-        setAnnouncement(home ? 'Treća smena. Back to the film.' : partners ? 'The people behind the story. After Dark partners.' : 'Behind the Dark. Every frame has a story.')
+        setAnnouncement(label)
       }
     }
-    if (initial || reducedMotion()) { finish(); return }
+    if (initial || reducedMotion()) {
+      finish()
+      return
+    }
     // This reveal also covers browser Back/Forward without adding history entries.
     locked.current = true
     setTransitionPhase('revealing')
@@ -127,11 +170,22 @@ export default function FilmRoutes() {
     if (partnersTransition) {
       overlay.current.dataset.transition = 'partners'
       gsap.set(overlay.current, { autoAlpha: 1, yPercent: 0, clipPath: 'inset(0)' })
-      animation.current = gsap.to(overlay.current, { yPercent: -100, duration: 0.58, ease: 'power3.inOut', onComplete: finish })
+      animation.current = gsap.to(overlay.current, {
+        yPercent: -100,
+        duration: 0.58,
+        ease: 'power3.inOut',
+        onComplete: finish,
+      })
     } else {
       delete overlay.current.dataset.transition
       gsap.set(overlay.current, { opacity: 1, visibility: 'visible', yPercent: 0, clipPath: 'inset(0)' })
-      animation.current = gsap.to(overlay.current, { opacity: 0, duration: 0.9, delay: 0.12, ease: 'power2.inOut', onComplete: finish })
+      animation.current = gsap.to(overlay.current, {
+        opacity: 0,
+        duration: 0.9,
+        delay: 0.12,
+        ease: 'power2.inOut',
+        onComplete: finish,
+      })
     }
     return () => animation.current?.kill()
   }, [location.key, location.pathname, location.state])
@@ -142,9 +196,16 @@ export default function FilmRoutes() {
       // Lenis and the page's reveal effects have resumed by this point.
       restorePosition(returnPosition.current)
       const saved = returnPosition.current
-      const links = saved?.href ? [...document.querySelectorAll('.route-content a[href]')].filter(link => link.getAttribute('href') === saved.href) : []
+      const links = saved?.href
+        ? [...document.querySelectorAll('.route-content a[href]')].filter(
+            (link) => link.getAttribute('href') === saved.href,
+          )
+        : []
       const origin = links[saved?.linkIndex]
-      const focus = origin && !origin.closest('[aria-hidden="true"]') ? origin : links.find(link => !link.closest('[aria-hidden="true"]'))
+      const focus =
+        origin && !origin.closest('[aria-hidden="true"]')
+          ? origin
+          : links.find((link) => !link.closest('[aria-hidden="true"]'))
       const destination = focus || document.querySelector('main h1')
       destination?.focus({ preventScroll: true })
     }
@@ -152,16 +213,39 @@ export default function FilmRoutes() {
 
   useEffect(() => () => animation.current?.kill(), [])
 
-  return <FilmNavigation.Provider value={{ travel, hasVisitedHome, transitioning: busy, transitionPhase }}>
-    <div className="route-content" inert={busy || undefined} aria-busy={busy}>
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/behind-the-scenes" element={<BehindTheScenes />} />
-        <Route path="/partners" element={<PartnersPage />} />
-        <Route path="*" element={<main className="lost-frame"><span className="eyebrow red">404 / A MISSING FRAME</span><h1 className="section-title" tabIndex={-1}>LOST IN<br />THE DARK.</h1><FilmLink to="/" className="text-link">RETURN TO THE FILM ↗</FilmLink></main>} />
-      </Routes>
-    </div>
-    <div ref={overlay} className="portal-transition" aria-hidden="true"><CinematicImage src={images.making} alt="" priority atmosphere /><div className="portal-transition-light" /><span className="eyebrow">ON THE OTHER SIDE OF THE FRAME.</span></div>
-    <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
-  </FilmNavigation.Provider>
+  return (
+    <FilmNavigation.Provider value={{ travel, hasVisitedHome, transitioning: busy, transitionPhase }}>
+      <div className="route-content" inert={busy || undefined} aria-busy={busy}>
+        <Routes>
+          <Route path="/" element={<App />} />
+          <Route path="/behind-the-scenes" element={<PosterPage title="Radno vreme" />} />
+          <Route path="/partners" element={<PosterPage title="Ljudi iz senke" />} />
+          <Route
+            path="*"
+            element={
+              <main className="lost-frame">
+                <span className="eyebrow red">404</span>
+                <h1 className="section-title" tabIndex={-1}>
+                  STRANICA NIJE
+                  <br />
+                  PRONAĐENA
+                </h1>
+                <FilmLink to="/" className="text-link">
+                  POVRATAK NA FILM ↗
+                </FilmLink>
+              </main>
+            }
+          />
+        </Routes>
+      </div>
+      <div ref={overlay} className="portal-transition" aria-hidden="true">
+        <CinematicImage src={film.trailer.src} alt="" atmosphere />
+        <div className="portal-transition-light" />
+        <span className="eyebrow">TREĆA SMENA</span>
+      </div>
+      <span className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </span>
+    </FilmNavigation.Provider>
+  )
 }

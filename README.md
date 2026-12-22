@@ -1,12 +1,16 @@
-# TREĆA SMENA — supplied-material adaptation
+# Treća smena — demo verzija
 
-The homepage now uses the supplied Treća smena title, tagline, synopsis, film stills, and the two characters Sava (Sara Ljubić) and Majkl Džekson (Svetomir Simić). The final announcement reads “MAJKL DŽEKSON JE ŽIV” with the year 2027. The existing font is retained until the final film logotype is supplied.
+Za lokalni pregled pokrenuti `npm ci` i `npm run dev`. Za proveru koristiti `npm run lint`, `npm run verify` i `npm run build`. Uputstva za pregled van produkcionog foldera su u [planu rada](docs/plan-treca-smena.md).
 
-Only supplied material has been adapted. The partners, production journal, crew information, demo trailer, remaining copy, and their interactions retain the existing content for now. The previous partner dragging and route-transition improvements are preserved. The calendar reminder button, status message, and download have been removed.
+- Tekstovi, podaci o filmu i redosled logotipa su u `src/lib/trecaSmena.js`. Optimizovane slike su u `public/images/treca-smena/`. Originali ostaju u lokalnom folderu `dodatak/`.
+- `/partners` i `/behind-the-scenes` privremeno koriste `src/pages/PosterPage.jsx`. Kad stignu materijali, svaka ruta može zasebno da dobije svoj sadržaj u `src/components/FilmRoutes.jsx`.
+- Učitavaju se Fraunces i Roboto Condensed preko lokalnih Fontsource paketa dok se čekaju Cooper BT Bold i Helvetica Now Condensed. Za prikaz logotipa koriste se originalne grafike filma.
+- Najava trejlera nema video. Za produkciju proveriti dostupnost trejlera, podatke o ekipi, redosled i boje partnera i materijale iza scene.
+- Za direktno otvaranje dodatnih stranica hosting mora da preusmeri SPA rute na `index.html`. U repozitorijumu postoji `public/_redirects`.
 
-Film content lives in `src/lib/trecaSmena.js`; styles are scoped to `.treca-smena-home`. Responsive WebP stills are in `public/images/treca-smena/`. The four source PNGs were cropped by 180px at the top and bottom to remove their embedded black bars, then exported at 640, 1280, and 1920px wide, plus 2560px for the hero. Originals in `dodatak/` are preserved and ignored by Git. Existing `src/lib/content.js` assets remain unchanged so the production journal keeps its original imagery.
+## Arhiva prvobitnog šablona
 
-The original experience documentation below describes the retained sections and features.
+Sledeći opis se odnosi na raniju verziju i njene testove. Sadržaj dodatnih stranica iz šablona je van aktivnih ruta.
 
 ## Original AFTER DARK experience
 

@@ -40,7 +40,5 @@ SOFTWARE.
 Typography: Ubuntu Sans, Copyright Canonical Ltd. Ubuntu Font Licence.
 See fonts/LICENSE.txt.
 
-Demo footage: Tears of Steel (mango.blender.org), copyright Blender Foundation.
-Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
-
-Placeholder photography: Unsplash. https://unsplash.com/license
+Fraunces and Roboto Condensed are provided by Fontsource.
+See fonts/fraunces-license.txt and fonts/roboto-condensed-license.txt.

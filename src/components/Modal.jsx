@@ -28,5 +28,5 @@ export default function Modal({ children, title, onClose, className = '' }) {
       previous?.focus({ preventScroll: true })
     }
   }, [])
-  return createPortal(<div className="modal-backdrop" onClick={event => { if (event.target === event.currentTarget) onClose() }}><div ref={dialog} className={`modal ${className}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}><div className="modal-header"><h2 id="modal-title">{title}</h2><button className="round-button" onClick={onClose} aria-label="Close dialog"><Icon name="x" size={20} /></button></div>{children}</div></div>, document.body)
+  return createPortal(<div className="modal-backdrop" onClick={event => { if (event.target === event.currentTarget) onClose() }}><div ref={dialog} className={`modal ${className}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}><div className="modal-header"><h2 id="modal-title">{title}</h2><button className="round-button" onClick={onClose} aria-label="Zatvori"><Icon name="x" size={20} /></button></div>{children}</div></div>, document.body)
 }

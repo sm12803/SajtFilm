@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import FilmLink from './FilmLink'
-import { PartnerMark } from './SponsorCard'
 import { Icon } from './UI'
 
 export default function PartnerMarquee({ partners }) {
@@ -16,8 +15,14 @@ export default function PartnerMarquee({ partners }) {
     const viewport = root.current
     const strip = track.current
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let loop, drag = null, distance = 0, suppressClick = false
-    let hovered = false, focused = false, visible = false, disposed = false
+    let loop,
+      drag = null,
+      distance = 0,
+      suppressClick = false
+    let hovered = false,
+      focused = false,
+      visible = false,
+      disposed = false
     const sync = () => {
       if (!loop) return
       if (pausedRef.current || hovered || focused || drag || !visible || document.hidden) loop.pause()
@@ -29,24 +34,45 @@ export default function PartnerMarquee({ partners }) {
       loop?.kill()
       gsap.set(strip, { x: 0 })
       setReduced(preference.matches)
-      if (preference.matches) { loop = null; return }
+      if (preference.matches) {
+        loop = null
+        return
+      }
       distance = strip.firstElementChild.getBoundingClientRect().width
       // A constant 24px/second. No scroll position, velocity or ScrollTrigger drives this loop.
-      loop = gsap.fromTo(strip, { x: 0 }, { x: -distance, duration: distance / 24, repeat: -1, ease: 'none', paused: true })
+      loop = gsap.fromTo(
+        strip,
+        { x: 0 },
+        { x: -distance, duration: distance / 24, repeat: -1, ease: 'none', paused: true },
+      )
       if (!focused) loop.progress(progress)
       sync()
     }
-    const enter = event => { if (event.pointerType === 'mouse') { hovered = true; sync() } }
-    const leave = () => { hovered = false; sync() }
-    const pointerDown = event => {
+    const enter = (event) => {
+      if (event.pointerType === 'mouse') {
+        hovered = true
+        sync()
+      }
+    }
+    const leave = () => {
+      hovered = false
+      sync()
+    }
+    const pointerDown = (event) => {
       if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return
       // Keep a mouse press from resetting the strip through the keyboard focus handler.
       event.preventDefault()
       suppressClick = false
-      drag = { id: event.pointerId, startX: event.clientX, progress: loop?.progress() || 0, scrollLeft: viewport.scrollLeft, moved: false }
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        progress: loop?.progress() || 0,
+        scrollLeft: viewport.scrollLeft,
+        moved: false,
+      }
       sync()
     }
-    const pointerMove = event => {
+    const pointerMove = (event) => {
       if (!drag || event.pointerId !== drag.id) return
       const delta = event.clientX - drag.startX
       if (!drag.moved) {
@@ -65,7 +91,7 @@ export default function PartnerMarquee({ partners }) {
         viewport.scrollLeft = drag.scrollLeft - delta
       }
     }
-    const pointerEnd = event => {
+    const pointerEnd = (event) => {
       if (!drag || event.pointerId !== drag.id) return
       drag = null
       delete viewport.dataset.dragging
@@ -73,25 +99,27 @@ export default function PartnerMarquee({ partners }) {
       hovered = viewport.matches(':hover')
       sync()
     }
-    const click = event => {
+    const click = (event) => {
       if (!suppressClick || event.detail === 0) return
       suppressClick = false
       event.preventDefault()
       event.stopPropagation()
     }
-    const preventNativeDrag = event => event.preventDefault()
-    const focus = event => {
+    const preventNativeDrag = (event) => event.preventDefault()
+    const focus = (event) => {
       if (!viewport.contains(event.target)) return
       focused = true
       loop?.pause().progress(0)
       gsap.set(strip, { x: 0 })
       const link = event.target.closest('a')
       if (link) {
-        const item = link.getBoundingClientRect(), bounds = viewport.getBoundingClientRect()
-        if (item.left < bounds.left || item.right > bounds.right) viewport.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2
+        const item = link.getBoundingClientRect(),
+          bounds = viewport.getBoundingClientRect()
+        if (item.left < bounds.left || item.right > bounds.right)
+          viewport.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2
       }
     }
-    const blur = event => {
+    const blur = (event) => {
       if (viewport.contains(event.relatedTarget)) return
       focused = false
       viewport.scrollLeft = 0
@@ -99,7 +127,10 @@ export default function PartnerMarquee({ partners }) {
     }
     const resize = new ResizeObserver(rebuild)
     resize.observe(strip.firstElementChild)
-    const intersection = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync() })
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting
+      sync()
+    })
     intersection.observe(viewport)
     viewport.addEventListener('pointerenter', enter)
     viewport.addEventListener('pointerleave', leave)
@@ -115,7 +146,9 @@ export default function PartnerMarquee({ partners }) {
     document.addEventListener('visibilitychange', sync)
     preference.addEventListener('change', rebuild)
     rebuild()
-    document.fonts.ready.then(() => { if (!disposed) rebuild() })
+    document.fonts.ready.then(() => {
+      if (!disposed) rebuild()
+    })
     return () => {
       disposed = true
       loop?.kill()
@@ -141,18 +174,58 @@ export default function PartnerMarquee({ partners }) {
     }
   }, [])
 
-  useLayoutEffect(() => { pausedRef.current = paused; syncPlayback.current?.() }, [paused])
+  useLayoutEffect(() => {
+    pausedRef.current = paused
+    syncPlayback.current?.()
+  }, [paused])
 
-  return <div className="partner-marquee">
-    <div ref={root} className="partner-marquee-viewport" role="region" aria-label="Film partners" onPointerDown={event => { if (event.pointerType === 'touch') setPaused(true) }}>
-      <div ref={track} className="partner-marquee-track">
-        {[false, true].map(duplicate => <div className="partner-marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-          {partners.map(partner => <FilmLink to="/partners" className={`partner-marquee-logo partner-marquee-logo--${partner.mark}`} key={partner.name} aria-label={`Explore ${partner.name}`} tabIndex={duplicate ? -1 : 0}>
-            <PartnerMark type={partner.mark} /><span>{partner.logo}<small>{partner.detail}</small></span>
-          </FilmLink>)}
-        </div>)}
+  return (
+    <div className="partner-marquee">
+      <div
+        ref={root}
+        className="partner-marquee-viewport"
+        role="region"
+        aria-label="Partneri filma"
+        onPointerDown={(event) => {
+          if (event.pointerType === 'touch') setPaused(true)
+        }}
+      >
+        <div ref={track} className="partner-marquee-track">
+          {[false, true].map((duplicate) => (
+            <div className="partner-marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+              {partners.map((partner) => (
+                <FilmLink
+                  to="/partners"
+                  className={`partner-marquee-logo partner-marquee-logo--${partner.mark}`}
+                  key={partner.name}
+                  aria-label={`Partneri — ${partner.name}`}
+                  tabIndex={duplicate ? -1 : 0}
+                >
+                  <img src={partner.src} alt={partner.name} draggable="false" loading="lazy" />
+                </FilmLink>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="partner-marquee-caption page-padding">
+        <button
+          className="partner-marquee-pause eyebrow"
+          disabled={reduced}
+          aria-label={
+            reduced ? 'Kretanje je isključeno' : paused ? 'Pokreni traku partnera' : 'Pauziraj traku partnera'
+          }
+          aria-pressed={paused || reduced}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {reduced ? 'KRETANJE ISKLJUČENO' : paused ? 'POKRENI' : 'PAUZA'}
+          {paused || reduced ? (
+            <Icon name="play" size={12} />
+          ) : (
+            <span className="partner-pause-icon" aria-hidden="true" />
+          )}
+        </button>
       </div>
     </div>
-    <div className="partner-marquee-caption page-padding"><span className="eyebrow">FICTIONAL PARTNERS / A SHARED VISION</span><button className="partner-marquee-pause eyebrow" disabled={reduced} aria-label={reduced ? 'Logo motion disabled by reduced-motion preference' : paused ? 'Play partner logos' : 'Pause partner logos'} aria-pressed={paused || reduced} onClick={() => setPaused(value => !value)}>{reduced ? 'MOTION OFF' : paused ? 'PLAY LOGOS' : 'PAUSE LOGOS'}{paused || reduced ? <Icon name="play" size={12} /> : <span className="partner-pause-icon" aria-hidden="true" />}</button></div>
-  </div>
+  )
 }

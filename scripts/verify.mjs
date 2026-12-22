@@ -8,57 +8,83 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, ssr: { noExternal: ['gsap'] } })
 try {
   const { default: FilmRoutes } = await vite.ssrLoadModule('/src/components/FilmRoutes.jsx')
-  const content = await vite.ssrLoadModule('/src/lib/content.js')
   const adaptation = await vite.ssrLoadModule('/src/lib/trecaSmena.js')
-  globalThis.window = { matchMedia: () => ({ matches: true }) }
-  const render = route => renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(FilmRoutes)))
+  globalThis.window = { location: { origin: 'http://localhost' }, matchMedia: () => ({ matches: true }) }
+  const render = (route) =>
+    renderToStaticMarkup(
+      React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(FilmRoutes)),
+    )
   const home = render('/')
-  assert.match(home, /THE PEOPLE/)
-  assert.doesNotMatch(home, /FRAGMENTS<br/)
-  for (const partner of content.partners) assert.ok(home.includes(`aria-label="Explore ${partner.name}"`))
-  assert.match(home, /href="\/partners"/)
-  assert.match(home, /class="partner-marquee-track"/)
-  assert.match(home, /aria-label="Pause partner logos"/)
-  assert.equal((home.match(/class="character-card /g) || []).length, 2)
-  assert.match(home, /aria-label="Treća smena"/)
-  assert.match(home, /Duga <em>noć\.<\/em>/)
-  assert.match(home, /OVDE SVE POSTAJE/)
-  assert.match(home, /ČUDNIJE I ČUDNIJE/)
-  assert.match(home, /Sara Ljubić kao/)
-  assert.match(home, /Svetomir Simić kao/)
-  assert.match(home, /MAJKL DŽEKSON<br\/>/)
+  const { film, characters, partners } = adaptation
+  const checkPage = (markup) => {
+    assert.doesNotMatch(
+      markup,
+      /After Dark|Adrian Cross|Nocturne|TearsOfSteel|<video|Unsplash|fictional|Watch trailer/i,
+    )
+  }
+  checkPage(home)
+  for (const section of ['story', 'characters', 'gallery', 'trailer', 'release']) {
+    assert.ok(home.includes(`id="${section}"`))
+  }
+  for (const copy of [
+    film.authors,
+    film.director,
+    film.music,
+    film.genre,
+    ...film.synopsis,
+    'ŠTA JE TVOJ LEGAT?',
+    'nisu mrtvi, kriju se.',
+    'Svi smo mi ludi ovde',
+    'LEGAT I',
+    'ZVEZDA',
+    'OD DVOJE ŽIVIH, JEDAN MRTAV',
+    'Niko nije onakav kakvim se čini',
+    'LJUDI IZ SENKE',
+    'Upoznajte ljude koji su pomogli da se Treća smena realizuje',
+    'Radno vreme',
+    'BTS filma Treća smena',
+    'STIŽE',
+    'TRAILER USKORO',
+    'smena počinje',
+    'ništa niste videli',
+    'MAJKL DŽEKSON',
+    'JE ŽIV',
+    '2027 CDC STUDIO',
+    'NOĆAS SE NIŠTA NIJE DOGODILO',
+  ])
+    assert.ok(home.includes(copy), copy)
   assert.match(home, /class="release-date" data-reveal="true">2027<\/p>/)
-  const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0]
-  assert.doesNotMatch(hero, /A PSYCHOLOGICAL THRILLER/)
-  const synopsis = home.match(/<div class="film-synopsis"[\s\S]*?<\/div>/)[0]
-  for (const paragraph of adaptation.film.synopsis) assert.ok(synopsis.includes(paragraph))
-  assert.doesNotMatch(synopsis, /Ethan|Blackwell/)
-  for (const image of [adaptation.film.hero, adaptation.film.story, ...adaptation.characters]) {
+  assert.match(home, /class="partner-marquee-track"/)
+  assert.match(home, /aria-label="Pauziraj traku partnera"/)
+  assert.equal((home.match(/class="character-card /g) || []).length, 2)
+  for (const character of characters) assert.ok(home.includes(character.actor))
+  for (const image of [film.hero, film.story, film.trailer, ...characters]) {
     assert.ok(home.includes(image.src))
     for (const candidate of image.srcSet.split(', ')) await access(`public${candidate.split(' ')[0]}`)
   }
-  for (const section of ['story', 'characters', 'gallery', 'trailer', 'release']) assert.match(home, new RegExp(`id="${section}"`))
-  assert.match(home, /href="\/behind-the-scenes"/)
-  assert.match(home, /class="title-gap"/)
-  assert.match(home, /Discover how the story was made/)
-  assert.doesNotMatch(home, /class="intro"/)
-  const behind = render('/behind-the-scenes')
-  for (const section of ['making', 'on-set', 'director', 'secrets', 'continue-title']) assert.match(behind, new RegExp(`id="${section}"`))
-  assert.match(behind, /Every frame has a story/)
-  assert.equal((behind.match(/class="gallery-frame gallery-frame-/g) || []).length, 4)
-  assert.equal((behind.match(/aria-expanded="false"/g) || []).length, 5)
-  assert.match(behind, /RETURN TO THE DARK/)
-  assert.match(behind, /href="\/"/)
-  const partners = render('/partners')
-  for (const section of ['partners-page-title', 'main-sponsors', 'supporting-partners', 'partners-thanks-title']) assert.match(partners, new RegExp(`id="${section}"`))
-  assert.equal((partners.match(/class="sponsor-card sponsor-card--full"/g) || []).length, 5)
-  assert.match(partners, /fictional placeholders/)
-  assert.match(partners, /RETURN TO HOMEPAGE/)
-  assert.match(partners, /href="\/"/)
-  for (const frame of content.frames) assert.ok(behind.includes(frame.image.replaceAll('&', '&amp;')), `Original asset preserved: ${frame.title}`)
-  assert.match(render('/missing-frame'), /404 \/ A MISSING FRAME/)
+  for (const partner of partners) assert.ok(home.includes(`alt="${partner.name}"`))
+  for (const path of [film.logo, film.titleLogo, film.studioLogo, ...partners.map((p) => p.src)]) {
+    assert.ok(home.includes(path))
+    await access('public' + path)
+  }
+  await access('public' + film.poster)
+  for (const [path, title] of [
+    ['/partners', 'Ljudi iz senke'],
+    ['/behind-the-scenes', 'Radno vreme'],
+  ]) {
+    assert.ok(home.includes(`href="${path}"`))
+    const page = render(path)
+    checkPage(page)
+    assert.ok(page.includes(title))
+    assert.ok(page.includes(film.poster))
+    assert.match(page, /href="\/"/)
+    assert.doesNotMatch(page, /sponsor-card|gallery-frame|on-set/)
+  }
+  const missing = render('/missing-frame')
+  checkPage(missing)
+  assert.match(missing, /404/)
   assert.match(await readFile('public/_redirects', 'utf8'), /\/\* \/index.html 200/)
-  console.log('PASS: Treća smena supplied copy and images, two cast members, year-only release display, preserved partners and production journal, demo trailer, original gallery assets, accessible secrets, navigation, 404, static-host fallback.')
+  console.log('PASS — Treća smena, partneri, poternica, najava, glumci, ekipa, navigacija i lokalni materijali.')
 } finally {
   await vite.close()
 }

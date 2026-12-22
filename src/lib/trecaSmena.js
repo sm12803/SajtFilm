@@ -9,6 +9,15 @@ export const film = {
   year: '2027',
   hero: still('hero', [640, 1280, 1920, 2560]),
   story: still('story'),
+  trailer: still('ulica'),
+  logo: '/images/treca-smena/logo.webp',
+  titleLogo: '/images/treca-smena/naslov.webp',
+  poster: '/images/treca-smena/poternica.webp',
+  studioLogo: '/images/treca-smena/cdc.webp',
+  authors: 'Film Ognjena Randjelovića i Djordja Mihajlovića',
+  director: 'Ognjen Randjelović',
+  music: 'Vuk Jovanović',
+  genre: 'Crna komedija apsurda',
   synopsis: [
     'Sava je umorna muzičarka koja pokušava da pronađe svoje mesto u svetu u kojem se snovi polako pretvaraju u svakodnevnu rutinu. Jedne noći, sasvim neočekivano, upoznaje čoveka koji tvrdi da je Majkl Džekson. Ono što počinje kao neobičan susret ubrzo prerasta u niz sve bizarnijih događaja koji Savu uvlače u skriveni svet naizgled nemogućih pojava.',
     'U noćnom Nišu, daleko od očiju javnosti, legende svetske muzike žive u ilegali, skrivajući se od misterioznog Parlamenta: organizacije koja nastoji da kontroliše umetnost, kulturu i samu kreativnost. Dok se granica između stvarnosti i apsurda sve više gubi, Sava se suočava sa pitanjem kome može da veruje, ali i sa sopstvenim shvatanjem uspeha, slobode i života.',
@@ -34,3 +43,10 @@ export const characters = [
     description: 'Majkl je misteriozni čovek koji tvrdi da je Majkl Džekson, svetska muzička ikona primorana da živi u ilegali. Neobičan, ekscentričan i obavijen velom tajne, pokušava da se odupre sistemu koji želi da kontroliše umetnost i kreativnost. Iza njegove neobične pojave krije se čovek koji se bori za slobodu, ali i za očuvanje onoga što ga čini umetnikom. Mada je verovatno samo lud.',
   },
 ]
+
+export const partners = [
+  { name: 'Gradska opština Medijana Niš', mark: 'medijana' },
+  { name: 'Pizza Fabrika', mark: 'pizza-fabrika' },
+  { name: 'Vemax Pharma', mark: 'vemax' },
+  { name: 'Niš Ekspres', mark: 'nis-ekspres' },
+].map(partner => ({ ...partner, src: `/images/treca-smena/${partner.mark}.webp` }))

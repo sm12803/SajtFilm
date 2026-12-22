@@ -2,15 +2,17 @@
 
 Radimo na lokalnoj grani `feature/treca-smena-poslednje-izmene`, otvorenoj sa `main` na `c4a2830`. Prvi cilj iz prepiske je demo za pregled u ponedeljak uveče. Tačan datum nije naveden. Do odobrenja završne verzije nema spajanja u `main`, slanja na udaljeni repozitorijum ni objave na javni sajt.
 
+**Status demo verzije** — Ugrađeni su dostavljeni materijali i privremene stranice. Za naslove je dodat Fraunces, a za tekst Roboto Condensed. Pre objave još treba potvrditi fontove, špicu, redosled i prikaz logotipa i dopuniti sadržaj koji se čeka.
+
 ## 1. Priprema vizuelnog identiteta
 
 Izvori su poruke i folder `dodatak/poslednje izmene/sajt/`. Brojevi strana u nastavku odnose se na `smernice za sajt 1.pdf`. Originali ostaju u folderu koji Git ignoriše. Za aplikaciju pripremiti samo optimizovane kopije.
 
-- [ ] Primeniti paletu iz `SMERNICE BRENDA.pdf` na uvod, sve tri stranice i prelaze. Osnova je noćnoplava `#0B1320`, akcenti svetloplavi `#ACBDCC`, uz belu `#FFFFFF` i crnu `#000000`. Isprobati diskretnu teksturu izgužvanog papira na ravnim površinama i proveriti čitljivost.
-- [ ] Predviđeni fontovi su Cooper BT Bold za naslove i Helvetica Now Condensed za ostali tekst. U paketu nema veb-fontova. Dok se ne dobiju fajlovi i potvrda za korišćenje na vebu, za demo koristiti privremenu zamenu sa podrškom za č, ć, š, ž i đ. Za naziv filma koristiti originalni znak.
-- [ ] Iz `LOGO FILMA` izvesti beli dvoredni znak za zaglavlje i podnožje (`copy 5`) i beli jednoredni za glavni naslov (`copy 6`). Dostupni su i crni par (`copy`, `copy 2`) i svetloplavi par (`copy 3`, `copy 4`). Sačuvati proporcije i detalje slova.
-- [ ] Iz `LOGO PRODUKCIJE` pripremiti beli simbol CDC za završne potpise. Oba PNG-a sadrže i puni naziv organizacije, dok je na str. 12 prikazan samo znak.
-- [ ] Iz `jos slika/Nenaslovljeni dizajn-2.pdf` izvesti celu poternicu „Traži se Majkl Džekson“. Ugrađena slika ima 3024 × 4032 px. Proveriti pretvaranje iz CMYK u sRGB, providne ivice i ceo gornji natpis, koji se u pojedinim pregledima PDF-a odseca.
+- [x] Primeniti paletu iz `SMERNICE BRENDA.pdf` na uvod, sve tri stranice i prelaze. Osnova je noćnoplava `#0B1320`, akcenti svetloplavi `#ACBDCC`, uz belu `#FFFFFF` i crnu `#000000`. Isprobati diskretnu teksturu izgužvanog papira na ravnim površinama i proveriti čitljivost.
+- [x] Predviđeni fontovi su Cooper BT Bold za naslove i Helvetica Now Condensed za ostali tekst. U paketu nema veb-fontova. Dok se ne dobiju fajlovi i potvrda za korišćenje na vebu, za demo koristiti privremenu zamenu sa podrškom za č, ć, š, ž i đ. Za naziv filma koristiti originalni znak.
+- [x] Iz `LOGO FILMA` izvesti beli dvoredni znak za zaglavlje i podnožje (`copy 5`) i beli jednoredni za glavni naslov (`copy 6`). Dostupni su i crni par (`copy`, `copy 2`) i svetloplavi par (`copy 3`, `copy 4`). Sačuvati proporcije i detalje slova.
+- [x] Iz `LOGO PRODUKCIJE` pripremiti beli simbol CDC za završne potpise. Oba PNG-a sadrže i puni naziv organizacije, dok je na str. 12 prikazan samo znak.
+- [x] Iz `jos slika/Nenaslovljeni dizajn-2.pdf` izvesti celu poternicu „Traži se Majkl Džekson“. Ugrađena slika ima 3024 × 4032 px. Proveriti pretvaranje iz CMYK u sRGB, providne ivice i ceo gornji natpis, koji se u pojedinim pregledima PDF-a odseca.
 
 ## 2. Početna strana za demo
 
@@ -29,9 +31,9 @@ Za potpise pratiti str. 12. Film potpisuju Ognjen Randjelović i Djordje Mihajlo
 
 ## 3. Partneri i stranice koje čekaju materijal
 
-- [ ] Na početnoj prikazati četiri dostavljena znaka iz `LOGO SPONZORA (nepotpuno)` — Gradska opština Medijana Niš, Pizza Fabrika, Vemax Pharma i Niš Ekspres. Redosled je privremen. Proveriti čitljivost grba od 300 × 274 px.
-- [ ] Isprobati jednobojne varijante u paleti filma gde znak ostaje prepoznatljiv i partner prihvata izmenu. U ostalim slučajevima zadržati izvorne boje. Sačuvati pomeranje trake, prevlačenje, pauzu i vezu ka partnerima.
-- [ ] Na `/partners` i `/behind-the-scenes` prikazati samo istu poternicu sa povratkom na film. Zadržati postojeće adrese, prelaze i povratak na prethodni položaj. Sakriti izmišljene firme, galeriju, intervjue i ostali sadržaj iz šablona.
+- [x] Na početnoj prikazati četiri dostavljena znaka iz `LOGO SPONZORA (nepotpuno)` — Gradska opština Medijana Niš, Pizza Fabrika, Vemax Pharma i Niš Ekspres. Redosled je privremen. Proveriti čitljivost grba od 300 × 274 px.
+- [x] Isprobati jednobojne varijante u paleti filma gde znak ostaje prepoznatljiv i partner prihvata izmenu. U ostalim slučajevima zadržati izvorne boje. Sačuvati pomeranje trake, prevlačenje, pauzu i vezu ka partnerima.
+- [x] Na `/partners` i `/behind-the-scenes` prikazati samo istu poternicu sa povratkom na film. Zadržati postojeće adrese, prelaze i povratak na prethodni položaj. Sakriti izmišljene firme, galeriju, intervjue i ostali sadržaj iz šablona.
 - [ ] Posle dostave materijala zameniti poternicu na svakoj stranici zasebno. Za partnere sačekati preostale logotipe, redosled i kratke opise firmi. Za „Radno vreme“ sačekati fotografije ili snimke iza scene i prateće tekstove. Dok nema zvaničnog trejlera, ostaje najava.
 
 ## 4. Tehničke izmene, provera i odobrenje

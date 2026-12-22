@@ -8,7 +8,12 @@ export default function useCinematicMotion(root, intro, suspended) {
   const lenisRef = useRef(null)
   const pausedRef = useRef(intro || suspended)
   const introRef = useRef(intro)
-  useLayoutEffect(() => { pausedRef.current = intro || suspended; introRef.current = intro }, [intro, suspended])
+  const titleMotion = useRef(null)
+  useLayoutEffect(() => {
+    pausedRef.current = intro || suspended
+    introRef.current = intro
+    if (!intro) titleMotion.current?.play()
+  }, [intro, suspended])
 
   useEffect(() => {
     const node = root.current
@@ -80,6 +85,7 @@ export default function useCinematicMotion(root, intro, suspended) {
     onScroll()
 
     const restoreMotion = () => {
+      titleMotion.current = null
       gsapContext?.revert()
       gsapContext = null
       if (ticker) gsap.ticker.remove(ticker)
@@ -117,11 +123,12 @@ export default function useCinematicMotion(root, intro, suspended) {
       gsapContext = gsap.context(() => {
         const media = gsap.matchMedia()
         media.add('(prefers-reduced-motion: no-preference)', () => {
-          const heroTimeline = gsap.timeline({ delay: introRef.current ? 2.1 : 0 })
-          heroTimeline.fromTo('.hero-letter', { yPercent: 110, rotate: 5, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.25, stagger: 0.065, ease: 'power4.out' })
+          const heroTimeline = gsap.timeline({ paused: introRef.current })
+          titleMotion.current = heroTimeline
+          heroTimeline.fromTo('.hero-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power4.out' })
             .fromTo('.hero-kicker, .hero-under-title, .hero-bottom', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.7')
           if (node.querySelector('.intro-title')) {
-            gsap.fromTo('.intro-title span', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: 0.055, ease: 'power3.out' })
+            gsap.fromTo('.intro-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' })
           }
           gsap.fromTo('.hero-background', { scale: 1.12, yPercent: 0 }, { scale: 1.03, yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
           gsap.utils.toArray('[data-reveal]').forEach(element => {
