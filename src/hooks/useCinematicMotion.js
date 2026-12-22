@@ -109,7 +109,8 @@ export default function useCinematicMotion(root, intro, suspended) {
       gsapActive = true
       node.classList.add('has-gsap')
       observer.disconnect()
-      node.querySelectorAll('.reveal-ready').forEach(element => element.classList.add('is-revealed'))
+      // GSAP owns the reveal now. Do not run the fallback CSS transitions on each frame.
+      node.querySelectorAll('.reveal-ready').forEach(element => element.classList.remove('reveal-ready'))
       if (modules[0].status === 'fulfilled') {
         const Lenis = modules[0].value.default
         lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: false, anchors: false, prevent: element => element.closest?.('.modal-backdrop, .gallery-track') })
@@ -133,11 +134,19 @@ export default function useCinematicMotion(root, intro, suspended) {
             gsap.fromTo('.intro-title img', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out' })
           }
           gsap.fromTo('.hero-background', { scale: 1.12, yPercent: 0 }, { scale: 1.03, yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
+          // Set the starting styles before the first visible frame, even on a fast menu scroll.
+          const reveal = (element, from, to) => {
+            gsap.fromTo(element, from, {
+              ...to,
+              immediateRender: true,
+              scrollTrigger: { trigger: element, start: 'top bottom', once: true },
+            })
+          }
           gsap.utils.toArray('[data-reveal]').forEach(element => {
-            gsap.fromTo(element, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', immediateRender: false, scrollTrigger: { trigger: element, start: 'top 91%', once: true } })
+            reveal(element, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out' })
           })
           gsap.utils.toArray('[data-mask]').forEach(element => {
-            gsap.fromTo(element, { clipPath: 'inset(16% 0 16% 0)' }, { clipPath: 'inset(0% 0 0% 0)', ease: 'power2.out', duration: 1.6, immediateRender: false, scrollTrigger: { trigger: element, start: 'top 85%', once: true } })
+            reveal(element, { clipPath: 'inset(16% 0px)' }, { clipPath: 'inset(0% 0px)', ease: 'power2.out', duration: 1.6 })
           })
           gsap.utils.toArray('[data-parallax]').forEach(element => {
             const target = element.querySelector('img') || element.querySelector('.image-fallback')

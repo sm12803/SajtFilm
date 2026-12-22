@@ -80,27 +80,26 @@ export default function FilmRoutes() {
         })
         return
       }
-      delete overlay.current.dataset.transition
-      const width = window.innerWidth,
-        height = window.innerHeight
-      const x = source ? Math.max(0, Math.min(width, source.left + source.width / 2)) : width / 2
-      const y = source ? Math.max(0, source.top) : height * 0.25
-      const bottom = source ? Math.max(0, height - source.bottom) : height * 0.25
-      const half = source ? source.width / 2 : 1
-      gsap.set(overlay.current, {
-        opacity: 1,
-        visibility: 'visible',
-        yPercent: 0,
-        clipPath: `inset(${y}px ${Math.max(0, width - x - half)}px ${bottom}px ${Math.max(0, x - half)}px)`,
-      })
+      const cover = overlay.current
+      delete cover.dataset.transition
+      const { width, height } = cover.getBoundingClientRect()
+      // The browser shortens symmetric inset() values. Tween all four edges
+      // numerically so a centered opening cannot jump left between stages.
+      const edges = {
+        top: source ? Math.max(0, source.top) : height / 4,
+        right: source ? Math.max(0, width - source.right) : width / 2 - 1,
+        bottom: source ? Math.max(0, height - source.bottom) : height / 4,
+        left: source ? Math.max(0, source.left) : width / 2 - 1,
+      }
+      const drawCover = () => {
+        cover.style.clipPath = `inset(${edges.top}px ${edges.right}px ${edges.bottom}px ${edges.left}px)`
+      }
+      drawCover()
+      gsap.set(cover, { autoAlpha: 1, yPercent: 0 })
       animation.current = gsap
-        .timeline({ onComplete: arrive })
-        .to(overlay.current, {
-          clipPath: `inset(0px ${Math.max(0, width - x - half)}px 0px ${Math.max(0, x - half)}px)`,
-          duration: 0.3,
-          ease: 'power2.inOut',
-        })
-        .to(overlay.current, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.85, ease: 'power4.inOut' })
+        .timeline({ onUpdate: drawCover, onComplete: arrive })
+        .to(edges, { top: 0, bottom: 0, duration: 0.3, ease: 'power2.inOut' })
+        .to(edges, { right: 0, left: 0, duration: 0.85, ease: 'power4.inOut' })
     },
     [navigate],
   )
