@@ -1,7 +1,14 @@
 /* The gap in the supplied horizontal mark is at 48% of its width. */
 .hero-title-wrap { position: relative; }
 .hero-portal { position: absolute; inset: 0; pointer-events: none; }
-.portal-trigger { position: absolute; height: 100%; left: 48%; transform: translateX(-50%); width: 44px; pointer-events: auto; }
+.portal-trigger {
+  position: absolute;
+  height: 100%;
+  left: 48%;
+  transform: translateX(-50%);
+  width: clamp(96px, 12%, 200px);
+  pointer-events: auto;
+}
 .portal-window {
   position: absolute;
   top: -7%;
@@ -36,8 +43,10 @@
 .portal-label svg { transition: transform .3s; }
 .portal-trigger:hover svg { transform: translate(3px,-3px); }
 @media (max-width: 760px) {
-  .portal-label { top: calc(100% + 82px); border-block: 1px solid #acbdcc80; padding-block: 14px; }
-  .portal-trigger { left: 50%; }
+  .portal-label { top: calc(100% + var(--label-gap)); border-block: 1px solid #acbdcc80; padding-block: 14px; }
+  .portal-trigger { left: 50%; --label-gap: 82px; }
+  /* Connect the logo and the label without covering the tagline or coordinates. */
+  .portal-trigger::before { content: ''; position: absolute; inset: 100% 15% auto; height: var(--label-gap); }
   .portal-window { display: none; }
 }
 /* A full-viewport version of the same photograph opens from the slit. */
